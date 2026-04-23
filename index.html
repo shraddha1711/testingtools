@@ -1,0 +1,345 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --navy:#0a1628;--navy2:#0f2040;--accent:#f59e0b;--accent2:#ef4444;
+    --text:#e2e8f0;--muted:#94a3b8;--card:#1a2d4a;--border:#1e3a5f;
+  }
+  body{font-family:'Barlow',sans-serif;background:var(--navy);color:var(--text);}
+  .site{width:100%;overflow:hidden;}
+
+  /* NAV */
+  nav{background:var(--navy2);border-bottom:2px solid var(--accent);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;}
+  .logo{display:flex;align-items:center;gap:10px;}
+  .logo-icon{width:32px;height:32px;background:var(--accent);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;color:#000;}
+  .logo-text{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;letter-spacing:1px;color:#fff;}
+  .logo-text span{color:var(--accent);}
+  .nav-links{display:flex;gap:1.5rem;list-style:none;align-items:center;}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;transition:color .2s;}
+  .nav-links a:hover{color:var(--accent);}
+  .btn-quote{background:var(--accent);color:#000;padding:6px 16px;border-radius:4px;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.5px;}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,#0a1628 0%,#0f2040 50%,#0a1f3d 100%);padding:4rem 2rem;position:relative;overflow:hidden;display:flex;align-items:center;gap:3rem;}
+  .hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(30,58,95,.3) 39px,rgba(30,58,95,.3) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(30,58,95,.3) 39px,rgba(30,58,95,.3) 40px);}
+  .hero-content{position:relative;flex:1;}
+  .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:var(--accent);padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:1.25rem;}
+  .hero h1{font-family:'Barlow Condensed',sans-serif;font-size:2.8rem;font-weight:700;line-height:1.1;color:#fff;margin-bottom:1rem;}
+  .hero h1 span{color:var(--accent);}
+  .hero p{color:var(--muted);font-size:15px;line-height:1.7;max-width:480px;margin-bottom:2rem;}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn-primary{background:var(--accent);color:#000;padding:10px 24px;border-radius:4px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.5px;border:none;cursor:pointer;}
+  .btn-outline{background:transparent;color:#fff;padding:10px 24px;border-radius:4px;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.5px;border:1px solid rgba(255,255,255,.3);cursor:pointer;}
+  .hero-stats{display:flex;gap:2rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border);}
+  .stat-num{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:700;color:var(--accent);}
+  .stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+  .hero-visual{position:relative;flex-shrink:0;width:280px;}
+  .hero-device{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.5rem;position:relative;}
+  .device-header{display:flex;align-items:center;gap:8px;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+  .device-dot{width:8px;height:8px;border-radius:50%;}
+  .device-screen{background:#0a1628;border-radius:4px;padding:1rem;font-family:monospace;font-size:11px;color:#4ade80;}
+  .device-line{margin-bottom:4px;display:flex;gap:8px;}
+  .dl-label{color:var(--muted);}
+  .dl-val{color:#4ade80;}
+  .dl-warn{color:var(--accent);}
+
+  /* CATEGORIES */
+  .section{padding:2.5rem 2rem;}
+  .section-title{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:.25rem;letter-spacing:.5px;}
+  .section-sub{font-size:13px;color:var(--muted);margin-bottom:1.5rem;}
+  .cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;}
+  .cat-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1rem .75rem;text-align:center;cursor:pointer;transition:all .2s;}
+  .cat-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+  .cat-icon{font-size:24px;margin-bottom:.5rem;display:block;}
+  .cat-name{font-size:11px;font-weight:600;color:var(--text);text-transform:uppercase;letter-spacing:.3px;line-height:1.3;}
+  .cat-count{font-size:10px;color:var(--muted);margin-top:2px;}
+
+  /* PRODUCTS */
+  .prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .prod-card{background:var(--card);border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:all .2s;}
+  .prod-card:hover{border-color:var(--accent);}
+  .prod-img{background:#0f2040;height:120px;display:flex;align-items:center;justify-content:center;position:relative;}
+  .prod-img-inner{width:70px;height:70px;background:var(--navy2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:28px;}
+  .prod-badge{position:absolute;top:8px;left:8px;background:var(--accent2);color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;text-transform:uppercase;}
+  .prod-info{padding:12px;}
+  .prod-brand{font-size:10px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+  .prod-name{font-size:13px;font-weight:600;color:#fff;margin-bottom:3px;}
+  .prod-model{font-size:11px;color:var(--muted);}
+  .prod-specs{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+  .spec-tag{background:#0a1628;border:1px solid var(--border);color:var(--muted);font-size:9px;padding:2px 7px;border-radius:3px;}
+  .prod-footer{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-top:1px solid var(--border);}
+  .prod-action{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:4px 10px;border-radius:3px;font-size:10px;font-weight:700;cursor:pointer;text-transform:uppercase;}
+
+  /* BRANDS */
+  .brands-section{background:var(--navy2);padding:2rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .brands-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:1.25rem;}
+  .brand-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:.75rem;display:flex;align-items:center;justify-content:center;height:52px;}
+  .brand-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--muted);letter-spacing:1px;}
+
+  /* WHY US */
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .why-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.25rem;border-top:3px solid var(--accent);}
+  .why-icon{font-size:22px;margin-bottom:.75rem;}
+  .why-title{font-size:13px;font-weight:700;color:#fff;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.3px;}
+  .why-desc{font-size:11px;color:var(--muted);line-height:1.5;}
+
+  /* INDUSTRIES */
+  .ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .ind-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1rem;display:flex;align-items:center;gap:12px;}
+  .ind-icon{width:36px;height:36px;background:#0a1628;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .ind-name{font-size:13px;font-weight:600;color:#fff;}
+  .ind-sub{font-size:10px;color:var(--muted);}
+
+  /* CTA */
+  .cta-section{background:linear-gradient(135deg,#f59e0b,#ef4444);padding:2.5rem 2rem;text-align:center;position:relative;overflow:hidden;}
+  .cta-section h2{font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:700;color:#000;margin-bottom:.5rem;}
+  .cta-section p{color:rgba(0,0,0,.7);font-size:14px;margin-bottom:1.5rem;}
+  .cta-btns{display:flex;gap:12px;justify-content:center;}
+  .btn-dark{background:#000;color:#fff;padding:10px 28px;border-radius:4px;font-weight:700;font-size:13px;text-transform:uppercase;border:none;cursor:pointer;}
+  .btn-white{background:#fff;color:#000;padding:10px 28px;border-radius:4px;font-weight:700;font-size:13px;text-transform:uppercase;border:none;cursor:pointer;}
+
+  /* FOOTER */
+  footer{background:#060e1a;padding:2rem;border-top:2px solid var(--accent);}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;}
+  .footer-brand{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:.5rem;}
+  .footer-brand span{color:var(--accent);}
+  .footer-desc{font-size:12px;color:var(--muted);line-height:1.6;max-width:200px;}
+  .footer-title{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.75rem;}
+  .footer-links{list-style:none;}
+  .footer-links li{margin-bottom:.3rem;}
+  .footer-links a{font-size:12px;color:var(--muted);text-decoration:none;}
+  .footer-bottom{border-top:1px solid var(--border);margin-top:1.5rem;padding-top:1rem;display:flex;justify-content:space-between;align-items:center;}
+  .footer-copy{font-size:11px;color:var(--muted);}
+
+  .wa-btn{position:fixed;bottom:20px;right:20px;background:#25d366;color:#fff;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 12px rgba(37,211,102,.4);cursor:pointer;z-index:100;}
+  .divider{height:1px;background:var(--border);margin:0;}
+</style>
+
+<div class="site">
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">
+      <div class="logo-icon">TM</div>
+      <div class="logo-text">Test<span>Measure</span> Hub</div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Products</a></li>
+      <li><a href="#">Brands</a></li>
+      <li><a href="#">Solutions</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#" class="btn-quote">Get Quote</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">⚡ Authorized Channel Partner</div>
+      <h1>Precision <span>Testing &</span><br>Measuring Instruments</h1>
+      <p>Your trusted source for Megger, Fluke, Hioki, Kyoritsu & more. Insulation testers, earth testers, thermal cameras & power quality analyzers.</p>
+      <div class="hero-btns">
+        <button class="btn-primary">Browse Products</button>
+        <button class="btn-outline">Request a Demo</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">500+</div><div class="stat-label">Products</div></div>
+        <div><div class="stat-num">15+</div><div class="stat-label">Brands</div></div>
+        <div><div class="stat-num">2000+</div><div class="stat-label">Clients</div></div>
+        <div><div class="stat-num">24hr</div><div class="stat-label">Support</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-device">
+        <div class="device-header">
+          <div class="device-dot" style="background:#ef4444"></div>
+          <div class="device-dot" style="background:#f59e0b"></div>
+          <div class="device-dot" style="background:#22c55e"></div>
+          <span style="font-size:10px;color:var(--muted);margin-left:4px">MIT410/2 Live Reading</span>
+        </div>
+        <div class="device-screen">
+          <div class="device-line"><span class="dl-label">INSULATION TEST</span></div>
+          <div class="device-line"><span class="dl-label">Voltage:</span><span class="dl-val"> 1000V DC</span></div>
+          <div class="device-line"><span class="dl-label">Result:</span><span class="dl-val"> 2.45 GΩ</span></div>
+          <div class="device-line"><span class="dl-label">Status:</span><span class="dl-val"> ✓ PASS</span></div>
+          <div class="device-line" style="margin-top:8px"><span class="dl-warn">PI Ratio: 2.8</span></div>
+          <div class="device-line"><span class="dl-warn">DAR: 1.42</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="section">
+    <div class="section-title">Product Categories</div>
+    <div class="section-sub">Browse our complete range of testing instruments</div>
+    <div class="cat-grid">
+      <div class="cat-card"><span class="cat-icon">⚡</span><div class="cat-name">Insulation Testers</div><div class="cat-count">48 products</div></div>
+      <div class="cat-card"><span class="cat-icon">🌍</span><div class="cat-name">Earth Testers</div><div class="cat-count">32 products</div></div>
+      <div class="cat-card"><span class="cat-icon">🔥</span><div class="cat-name">Thermal Cameras</div><div class="cat-count">24 products</div></div>
+      <div class="cat-card"><span class="cat-icon">📡</span><div class="cat-name">Cable Fault</div><div class="cat-count">18 products</div></div>
+      <div class="cat-card"><span class="cat-icon">📊</span><div class="cat-name">Power Quality</div><div class="cat-count">36 products</div></div>
+      <div class="cat-card"><span class="cat-icon">🔌</span><div class="cat-name">Clamp Meters</div><div class="cat-count">42 products</div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- FEATURED PRODUCTS -->
+  <div class="section">
+    <div class="section-title">Featured Products</div>
+    <div class="section-sub">Top-selling instruments trusted by engineers</div>
+    <div class="prod-grid">
+      <div class="prod-card">
+        <div class="prod-img">
+          <div class="prod-badge">Best Seller</div>
+          <div class="prod-img-inner">⚡</div>
+        </div>
+        <div class="prod-info">
+          <div class="prod-brand">Megger</div>
+          <div class="prod-name">Insulation Resistance Tester</div>
+          <div class="prod-model">Model: MIT410/2</div>
+          <div class="prod-specs">
+            <span class="spec-tag">1000V DC</span>
+            <span class="spec-tag">10GΩ</span>
+            <span class="spec-tag">CAT IV</span>
+          </div>
+        </div>
+        <div class="prod-footer">
+          <span style="font-size:10px;color:var(--muted)">📄 Datasheet</span>
+          <button class="prod-action">Get Quote</button>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">
+          <div class="prod-img-inner">🌍</div>
+        </div>
+        <div class="prod-info">
+          <div class="prod-brand">Megger</div>
+          <div class="prod-name">Clamp Earth Tester</div>
+          <div class="prod-model">Model: DET14C</div>
+          <div class="prod-specs">
+            <span class="spec-tag">0.01–1200Ω</span>
+            <span class="spec-tag">32mm Jaw</span>
+          </div>
+        </div>
+        <div class="prod-footer">
+          <span style="font-size:10px;color:var(--muted)">📄 Datasheet</span>
+          <button class="prod-action">Get Quote</button>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">
+          <div class="prod-badge" style="background:#7c3aed">New</div>
+          <div class="prod-img-inner">🔥</div>
+        </div>
+        <div class="prod-info">
+          <div class="prod-brand">Fluke</div>
+          <div class="prod-name">Thermal Imaging Camera</div>
+          <div class="prod-model">Model: Ti480 PRO</div>
+          <div class="prod-specs">
+            <span class="spec-tag">640×480</span>
+            <span class="spec-tag">-20°C–850°C</span>
+          </div>
+        </div>
+        <div class="prod-footer">
+          <span style="font-size:10px;color:var(--muted)">📄 Datasheet</span>
+          <button class="prod-action">Get Quote</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRANDS -->
+  <div class="brands-section">
+    <div class="section-title">Our OEM Partners</div>
+    <div class="section-sub">Authorized distributor for leading global brands</div>
+    <div class="brands-grid">
+      <div class="brand-card"><div class="brand-name" style="color:#ef4444">MEGGER</div></div>
+      <div class="brand-card"><div class="brand-name" style="color:#f59e0b">FLUKE</div></div>
+      <div class="brand-card"><div class="brand-name" style="color:#3b82f6">HIOKI</div></div>
+      <div class="brand-card"><div class="brand-name" style="color:#22c55e">KYORITSU</div></div>
+      <div class="brand-card"><div class="brand-name" style="color:#a855f7">HT INST.</div></div>
+    </div>
+  </div>
+
+  <!-- WHY CHOOSE US -->
+  <div class="section">
+    <div class="section-title">Why Choose Us</div>
+    <div class="section-sub">The preferred partner for electrical testing professionals</div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">🏆</div><div class="why-title">Authorized Partner</div><div class="why-desc">Official channel partner for all major OEM brands with genuine products & warranty.</div></div>
+      <div class="why-card"><div class="why-icon">🔧</div><div class="why-title">Calibration Support</div><div class="why-desc">NABL accredited calibration services with traceable certificates.</div></div>
+      <div class="why-card"><div class="why-icon">🚀</div><div class="why-title">Fast Delivery</div><div class="why-desc">Pan India delivery within 3-5 working days. Express shipping available.</div></div>
+      <div class="why-card"><div class="why-icon">📞</div><div class="why-title">Technical Support</div><div class="why-desc">Expert technical team available for on-site demos and after-sales support.</div></div>
+    </div>
+  </div>
+
+  <!-- INDUSTRIES -->
+  <div class="section" style="padding-top:0">
+    <div class="section-title">Industries We Serve</div>
+    <div class="section-sub">Trusted across critical sectors</div>
+    <div class="ind-grid">
+      <div class="ind-card"><div class="ind-icon">⚡</div><div><div class="ind-name">Power Utilities</div><div class="ind-sub">Substations & Transmission</div></div></div>
+      <div class="ind-card"><div class="ind-icon">🏭</div><div><div class="ind-name">Cement Plants</div><div class="ind-sub">Industrial Maintenance</div></div></div>
+      <div class="ind-card"><div class="ind-icon">☀️</div><div><div class="ind-name">Solar Energy</div><div class="ind-sub">PV Testing & Commissioning</div></div></div>
+      <div class="ind-card"><div class="ind-icon">🚄</div><div><div class="ind-name">Railways</div><div class="ind-sub">OHE & Traction Testing</div></div></div>
+      <div class="ind-card"><div class="ind-icon">🏗️</div><div><div class="ind-name">Substations</div><div class="ind-sub">HV Equipment Testing</div></div></div>
+      <div class="ind-card"><div class="ind-icon">🔩</div><div><div class="ind-name">Industrial</div><div class="ind-sub">Motors, Cables, Panels</div></div></div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2>Ready to Get the Best Price?</h2>
+    <p>Submit your requirement and our technical team will respond within 2 hours</p>
+    <div class="cta-btns">
+      <button class="btn-dark">Request for Quote</button>
+      <button class="btn-white">📞 Call Us Now</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Test<span>Measure</span> Hub</div>
+        <div class="footer-desc">Authorized distributor of precision electrical testing & measuring instruments across India.</div>
+      </div>
+      <div>
+        <div class="footer-title">Products</div>
+        <ul class="footer-links">
+          <li><a href="#">Insulation Testers</a></li>
+          <li><a href="#">Earth Testers</a></li>
+          <li><a href="#">Thermal Cameras</a></li>
+          <li><a href="#">Clamp Meters</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#">Calibration</a></li>
+          <li><a href="#">Repair Support</a></li>
+          <li><a href="#">AMC Services</a></li>
+          <li><a href="#">Rental</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="#">WhatsApp</a></li>
+          <li><a href="#">Email Us</a></li>
+          <li><a href="#">Get Directions</a></li>
+          <li><a href="#">RFQ Portal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 TestMeasure Hub. All rights reserved.</div>
+      <div class="footer-copy">Authorized Partner · Megger · Fluke · Hioki · Kyoritsu</div>
+    </div>
+  </footer>
+</div>
+
+<div class="wa-btn">💬</div>
